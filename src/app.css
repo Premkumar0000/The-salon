@@ -1,0 +1,99 @@
+/* ─────────────────────────────────────────────────────────────
+   The Device — design tokens (InstaWP-inspired: indigo/purple accent,
+   soft light-grey surfaces, rounded cards). Used across dashboard + embed.
+   ───────────────────────────────────────────────────────────── */
+:root {
+	--brand: #6d5efc;          /* primary indigo-purple */
+	--brand-600: #5a4bd6;
+	--brand-700: #4a3cb5;
+	--brand-050: #f2f0ff;
+	--ink: #1f2430;            /* headings */
+	--ink-2: #414a5b;          /* body */
+	--muted: #8b93a7;          /* secondary text */
+	--line: #e6e8f0;           /* borders */
+	--surface: #ffffff;
+	--surface-2: #f6f7fb;      /* page bg / subtle fills */
+	--surface-3: #eef0f7;
+	--ok: #17b26a;
+	--ok-bg: #e7f8f0;
+	--warn: #f79009;
+	--warn-bg: #fef3e6;
+	--danger: #f04438;
+	--danger-bg: #fdecea;
+	--info: #2e90fa;
+	--info-bg: #e8f2ff;
+	--radius: 14px;
+	--radius-sm: 10px;
+	--shadow: 0 1px 2px rgba(20, 24, 40, 0.06), 0 8px 24px rgba(20, 24, 40, 0.06);
+	--shadow-sm: 0 1px 2px rgba(20, 24, 40, 0.08);
+	--font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--font);
+	color: var(--ink-2);
+	background: var(--surface-2);
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.5;
+}
+
+h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.25; }
+a { color: var(--brand-600); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Buttons ── */
+.btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	font: inherit; font-weight: 600; cursor: pointer;
+	border: 1px solid transparent; border-radius: var(--radius-sm);
+	padding: 10px 16px; transition: background .15s, border-color .15s, opacity .15s;
+	white-space: nowrap;
+}
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-600); text-decoration: none; }
+.btn-ghost { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); text-decoration: none; }
+.btn-danger { background: var(--danger-bg); color: var(--danger); }
+.btn-danger:hover:not(:disabled) { background: #fbdbd7; text-decoration: none; }
+.btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+
+/* ── Form controls ── */
+.field { display: block; margin-bottom: 16px; }
+.field > label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 6px; font-size: 14px; }
+.input, .select, .textarea {
+	width: 100%; font: inherit; color: var(--ink);
+	background: var(--surface-2); border: 1px solid var(--line);
+	border-radius: var(--radius-sm); padding: 11px 13px; transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+	outline: none; border-color: var(--brand); background: #fff;
+	box-shadow: 0 0 0 3px rgba(109, 94, 252, 0.15);
+}
+.textarea { min-height: 90px; resize: vertical; }
+.hint { color: var(--muted); font-size: 12.5px; margin-top: 5px; }
+.req { color: var(--danger); }
+
+/* ── Cards ── */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.card-head { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-body { padding: 20px; }
+
+/* ── Badges (status pills) ── */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; text-transform: capitalize; }
+.badge-pending { background: var(--warn-bg); color: var(--warn); }
+.badge-confirmed { background: var(--info-bg); color: var(--info); }
+.badge-completed { background: var(--ok-bg); color: var(--ok); }
+.badge-cancelled { background: var(--danger-bg); color: var(--danger); }
+.badge-no_show { background: var(--surface-3); color: var(--muted); }
+
+/* ── Utility ── */
+.row { display: flex; gap: 12px; align-items: center; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; }
+.muted { color: var(--muted); }
+.mono { font-variant-numeric: tabular-nums; }
