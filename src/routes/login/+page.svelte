@@ -43,7 +43,7 @@
 			</button>
 		</form>
 		<p class="hint" style="text-align:center;margin-top:16px">
-			Use your WordPress admin account for this salon.
+			please use your credentials to login.
 		</p>
 	</div>
 </div>
